@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{%block contenido%}
+    {% import '_macro.html' as macro %}
+    <h1>Comprar boletos</h1>
+    <form action="/" method="POST" >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="mb-3">{{ macro.campoNuevo(form.nombre,class="form-control") }}</div>
+        <div class="mb-3">{{ macro.campoNuevo(form.cantidadPersonas, class="form-control") }}</div>
+        <div class="mb-3">{{ macro.campoNuevo(form.cantidad, class="form-control ") }}</div>
+        <div class="mb-3 mw-20 ">
+            {{ macro.campoNuevo(form.tarjeta, class="form-check-input" ) }}
+        </div>
+        <button type="submit" class="btn  btn-primary">comprar boleto</button>
+    </form>
+{% if totalCosto is not none and totalCosto > 0 %}
+    <div class=" mt-4" style="width: 100%; background-color: #002d72; color: white; padding: 20px; border-radius: 20px ;">
+            <h2>Resumen de Venta</h2>
+            <p>Nombre:{{ nombre }}</p>
+            <p>Cantidad Personas: {{ cantidadPersonas }}</p>
+            <p>Cantidad: {{ cantidad }}</p>
+            <p>Total: $ {{ totalCosto }}</p>
+            <a href="/" class="btn btn-secondary">Aceptar</a>
+        </div>
+    </div>
+{% endif %}
+{%endblock%}

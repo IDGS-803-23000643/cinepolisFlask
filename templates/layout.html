@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/boostrap/css/bootstrap.min.css">
+    <title>Cinepolis</title>
+</head>
+<style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                              url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/6e/72/a2/photo3jpg.jpg?w=900&h=500&s=1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: white;
+        }
+    </style>
+<body style="background-color: rgb(8, 98, 150); color: white;">
+    
+     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top " style="background-color: #002d72 !important;">
+  <div class="container">
+    <a class="navbar-brand" href="">IDGS-803</a>
+ 
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+ 
+    <div class="collapse navbar-collapse" id="navbarNav">
+        
+      <ul class="navbar-nav ms-auto">
+        <h1 style="color: aliceblue;">Cinepolis</h1>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}"
+             href="">Inicio</a>
+        </li>
+ 
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container mt-5 pt-4"> 
+    {% block contenido %}
+    {% endblock %}
+</div>
+
+<script src="../static/boostrap/js/bootstrap.bundle.min.js"> </script>
+</body>
+</html> 
